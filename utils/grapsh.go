@@ -7,7 +7,9 @@ import (
 
 func NewGraph(n int) *Graph {
     g := &Graph{Adj: make([][]*Edge, n)}
-    for i := range g.Adj { g.Adj[i] = []*Edge{} }
+    for i := range g.Adj { 
+        g.Adj[i] = []*Edge{} 
+    }
     return g
 }
 
@@ -36,7 +38,11 @@ func BuildGraph(f *Farm) (*Graph, int, int) {
     // assign others
     // deterministic order: sort room names
     names := []string{}
-    for name := range f.Rooms { if name != f.Start && name != f.End { names = append(names, name) } }
+    for name := range f.Rooms {
+         if name != f.Start && name != f.End {
+             names = append(names, name) 
+            } 
+    }
     sortStrings(names)
     for _, name := range names {
         idIn[name] = idx; idx++
@@ -89,4 +95,6 @@ func (g *Graph) String() string {
     return s
 }
 
-func sortStrings(s []string) { sort.Strings(s) }
+func sortStrings(s []string) {
+    sort.Strings(s) 
+}

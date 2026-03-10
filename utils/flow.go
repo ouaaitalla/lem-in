@@ -21,7 +21,10 @@ func EdmondsKarp(g *Graph, s, t int) int {
                     parent[e.To] = e
                     parentIdx[e.To] = i
                     q.PushBack(e.To)
-                    if e.To == t { found = true; break }
+                    if e.To == t { 
+                        found = true; 
+                        break 
+                    }
                 }
             }
         }
@@ -55,7 +58,6 @@ func EdmondsKarp(g *Graph, s, t int) int {
     return flow
 }
 
-// findEdgeFrom returns the index of node u such that one of its adjacency edges points to the given edge pointer's To and Rev matches.
 func findEdgeFrom(g *Graph, e *Edge) int {
     for u, edges := range g.Adj {
         for _, ee := range edges {
