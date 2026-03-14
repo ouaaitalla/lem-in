@@ -14,7 +14,7 @@ func main() {
     filename := os.Args[1]
     raw, farm, err := utils.ParseFarmFile(filename)
     if err != nil {
-        fmt.Fprintln(os.Stderr, "ERROR: invalid data format")
+        fmt.Fprintln(os.Stderr, "ERROR: invalid data format ",err)
         os.Exit(1)
     }
 
