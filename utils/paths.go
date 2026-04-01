@@ -18,7 +18,7 @@ func ExtractPaths(g *Graph, src, sink int, farm *Farm) []Path {
     // deterministic ordering
     names := []string{}
     for name := range farm.Rooms { if name != farm.Start && name != farm.End { names = append(names, name) } }
-    sortStrings(names)
+    
     for _, name := range names {
         idIn[name] = idx; idx++
         idOut[name] = idx; idx++
